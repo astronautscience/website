@@ -14,6 +14,8 @@ MODES
                    next key of the combo you picked (press 1-4 to pick one).
   Towers           Climb 5 floors of tougher and tougher rivals, one round each.
   Campaign         A 4-chapter rivalry story for each hero with scenes between fights.
+  Online with      Fight a friend over the internet. Add friends by code, invite them,
+  Friends          pick heroes and play. Both players use their own Player 1 keys (or touch).
 
 PLAYER 1 KEYS (all around WASD)   PLAYER 2 KEYS (default)
   A / D   Move                      Left / Right arrows  Move
@@ -76,6 +78,25 @@ TIPS
   - Crouching ducks under most flying attacks. Grabs beat blocking.
   - Ice attacks freeze you for a moment. Smoke bombs daze. Gravity wells and
     whirlpools pull you in. Lassos yank you close.
+
+ONLINE WITH FRIENDS
+  1. Both players open the game and tap "Online with Friends".
+  2. Each player has a friend code (like ABC-123). Swap codes and add each other,
+     or just type a friend's code into "Play by code".
+  3. A friend with a green dot is on their Online screen. Tap Invite. They tap Accept.
+  4. Both pick a hero (the inviter is Player 1 on the left) and the fight starts.
+     Pause works for both players. Rematch needs both players to press it.
+  Online play needs an internet connection (it uses a free PeerJS signalling server to
+  find your friend, then the match runs directly between the two browsers).
+  If the two games ever fall out of sync the match ends and you can invite again.
+
+PHONES AND TABLETS
+  Open the game in a phone browser and turn the phone sideways. Touch controls appear
+  during fights: a direction pad on the left (up = jump, down = crouch) and buttons on
+  the right for Quick, Heavy, Grab, Special, Block (hold), Pal (partner) and Comeback.
+  Double-tap Special for the R R moves; hold down on the pad and tap Special for the
+  "hold S + R" moves. The pause button is at the top right. Phones use a lighter
+  graphics setting so the 3D runs smoothly.
 
 TESTING
   Open index.html?selftest=1 to run the built-in checks for every combo,
