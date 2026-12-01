@@ -2,14 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1033">
 <title>Power Clash Arena</title>
 <style>
   :root{
     --ink:#2b1b4d; --paper:#fff8ec; --sun:#ffd23f; --sky:#4cc9f0; --grape:#7b2cbf; --cherry:#ff5c8a; --lime:#80ed99; --tang:#ff9f1c;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#1a1033;font-family:"Comic Sans MS","Chalkboard SE","Segoe UI",Verdana,sans-serif;color:var(--ink);overflow:hidden}
+  html,body{margin:0;height:100%;background:#1a1033;overscroll-behavior:none;-webkit-text-size-adjust:100%;font-family:"Comic Sans MS","Chalkboard SE","Segoe UI",Verdana,sans-serif;color:var(--ink);overflow:hidden}
   body{background:radial-gradient(circle at 30% 20%,#3b2a6b 0%,#1a1033 60%,#0d0820 100%)}
   #stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:0 0;touch-action:none}
   #c{position:absolute;left:0;top:0;width:960px;height:540px;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);background:#000}
@@ -22,7 +26,8 @@
   h1.logo span{display:block;font-size:34px;letter-spacing:8px}
   .tag{text-align:center;color:#fff;font-size:18px;margin:0 0 18px;text-shadow:2px 2px 0 var(--ink)}
   .btn{font-family:inherit;font-size:22px;font-weight:bold;color:var(--ink);background:var(--sun);border:4px solid var(--ink);border-radius:16px;padding:10px 22px;cursor:pointer;box-shadow:0 6px 0 var(--ink);transition:transform .06s,box-shadow .06s;margin:6px}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink);background:#ffe066}
+  @media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink);background:#ffe066}}
+  .btn,.tab,.card,.key.remap{touch-action:manipulation}
   .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
   .btn.blue{background:var(--sky)} .btn.blue:hover{background:#7fdcff}
   .btn.pink{background:var(--cherry);color:#fff} .btn.pink:hover{background:#ff7fa5}
@@ -33,6 +38,8 @@
   .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
   .key{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;margin:2px;font-size:22px;font-weight:bold;color:var(--ink);background:#fff;border:3px solid var(--ink);border-bottom-width:7px;border-radius:10px;vertical-align:middle;box-shadow:inset 0 -3px 0 #d9d2ff;font-family:"Segoe UI",Verdana,sans-serif}
   .key.big{min-width:54px;height:54px;font-size:26px}
+  .key.tk{flex-direction:column;font-size:22px;line-height:1;background:#f3eeff}
+  .key.tk small{font-size:8px;font-weight:800;letter-spacing:.3px;color:#6a5a8a;margin-top:2px}
   .key.hot{background:var(--sun);border-color:#8a5a00;box-shadow:0 0 0 4px rgba(255,210,63,.5)}
   .key.done{background:var(--lime)}
   .key.remap{cursor:pointer}
@@ -44,7 +51,7 @@
   #sel .panel{width:930px;padding:8px 14px}
   .cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
   .card{width:164px;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:6px 8px;text-align:center;cursor:pointer;position:relative;transition:transform .1s}
-  .card:hover{transform:translateY(-4px)}
+  @media(hover:hover){.card:hover{transform:translateY(-4px)}}
   .card canvas{width:88px;height:88px;border-radius:12px;background:linear-gradient(180deg,#bdf 0%,#fff 100%)}
   .card .nm{font-size:18px;font-weight:bold;line-height:1.1}
   .card .pt{font-size:11px;color:#6a5a8a;line-height:1.15}
@@ -63,7 +70,7 @@
   .tab.p1on.on{background:#cdefff}.tab.p2on.on{background:#ffd5e2}
   .tabs .spacer{flex:1}
   .tabs .ttl{font-size:20px;font-weight:bold;color:var(--grape)}
-  .mlist{flex:1;overflow:auto;background:#fff;border:3px solid var(--ink);border-radius:0 12px 12px 12px;padding:10px 14px}
+  .mlist{flex:1;overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;background:#fff;border:3px solid var(--ink);border-radius:0 12px 12px 12px;padding:10px 14px}
   .mlist h3{margin:10px 0 4px;font-size:20px;color:var(--grape);border-bottom:3px dotted #c9bbf0}
   .mv{display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:1px solid #eee}
   .mv .nm{width:175px;font-weight:bold;font-size:18px;flex:none}
@@ -109,7 +116,7 @@
   .ocols{display:flex;gap:12px;align-items:stretch}
   .obox{flex:1;background:rgba(255,255,255,.55);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;min-width:0}
   .obox h3{margin:0 0 6px;font-size:18px;color:var(--grape);display:flex;align-items:center;gap:8px}
-  .olist{max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+  .olist{max-height:170px;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:4px}
   .olist .orow{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 8px;font-size:14px;flex-wrap:nowrap}
   .olist .orow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .olist .ost{font-size:12px;color:#666;min-width:58px}
@@ -120,20 +127,39 @@
   .netpop.show{display:flex}
   .netpop .panel{max-width:520px;text-align:center}
   #netbanner{position:absolute;left:50%;top:150px;transform:translateX(-50%);background:rgba(43,27,77,.88);color:#fff;padding:6px 16px;border-radius:12px;font-size:17px;font-weight:700;display:none;z-index:8;pointer-events:none}
-  /* touch controls */
-  #touch{position:absolute;inset:0;display:none;pointer-events:none;z-index:6}
+  /* touch controls (viewport-level, CSS pixels, safe-area aware) */
+  :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--ts:1}
+  body.touch{touch-action:none}
+  body.touch .kb-only{display:none!important}
+  #touch{position:fixed;inset:0;display:none;pointer-events:none;z-index:6}
   #touch.on{display:block}
-  .tb{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;width:58px;height:58px;border:3px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(43,27,77,.5);color:#fff;font:inherit;font-weight:900;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.35)}
-  .tb.big{width:72px;height:72px;font-size:26px}
+  #tleft{position:absolute;left:calc(14px + var(--sal));bottom:calc(16px + var(--sab));width:160px;height:160px;transform:scale(var(--ts));transform-origin:0 100%}
+  #tright{position:absolute;right:calc(12px + var(--sar));bottom:calc(12px + var(--sab));width:340px;height:220px;transform:scale(var(--ts));transform-origin:100% 100%}
+  .tb{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;width:54px;height:54px;border:3px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(43,27,77,.55);color:#fff;font:inherit;font-weight:900;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .tb.big{width:68px;height:68px;font-size:26px}
   .tb small{font-size:9px;font-weight:800;letter-spacing:.5px;opacity:.9;margin-top:2px}
-  .tb.held{background:rgba(255,210,63,.85);color:var(--ink);transform:scale(.94);border-color:#fff}
-  #tpad{position:absolute;left:26px;bottom:22px;width:190px;height:190px;border-radius:50%;background:rgba(43,27,77,.4);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-  #tpad .ar{position:absolute;font-size:26px;color:rgba(255,255,255,.75);transform:translate(-50%,-50%);pointer-events:none}
+  .tb.held{background:rgba(255,210,63,.9);color:var(--ink);transform:scale(.94);border-color:#fff}
+  .tb[data-a=quick]{right:136px;bottom:0}
+  .tb[data-a=heavy]{right:62px;bottom:48px}
+  .tb[data-a=grab]{right:136px;bottom:96px}
+  .tb[data-a=special]{right:210px;bottom:48px}
+  .tb[data-a=block]{right:8px;bottom:128px}
+  .tb[data-a=assist]{right:282px;bottom:0}
+  .tb[data-a=comeback]{right:282px;bottom:108px}
+  #tpad{position:absolute;left:0;bottom:0;width:160px;height:160px;border-radius:50%;background:rgba(43,27,77,.45);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  #tpad .ar{position:absolute;font-size:24px;color:rgba(255,255,255,.75);transform:translate(-50%,-50%);pointer-events:none}
   #tpad .ar.u{left:50%;top:18%}#tpad .ar.d{left:50%;top:82%}#tpad .ar.l{left:18%;top:50%}#tpad .ar.r{left:82%;top:50%}
   #tpad.u .ar.u,#tpad.d .ar.d,#tpad.l .ar.l,#tpad.r .ar.r{color:var(--sun);text-shadow:0 0 10px var(--sun)}
-  #tpause{position:absolute;right:14px;top:12px;width:46px;height:40px;border-radius:12px;border:3px solid rgba(255,255,255,.75);background:rgba(43,27,77,.5);color:#fff;font:inherit;font-weight:900;font-size:16px;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
-  #rotate{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;text-align:center;padding:30px;background:#1a1033;color:#fff;font-size:26px;font-weight:900}
-  @media (orientation:portrait) and (pointer:coarse){ #rotate{display:flex} }
+  #tpause{position:absolute;right:calc(10px + var(--sar));top:calc(8px + var(--sat));width:46px;height:38px;border-radius:12px;border:3px solid rgba(255,255,255,.75);background:rgba(43,27,77,.6);color:#fff;font:inherit;font-weight:900;font-size:16px;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+  #tprac{position:absolute;left:50%;transform:translateX(-50%);top:calc(8px + var(--sat));display:none;gap:6px;pointer-events:auto}
+  #touch.prac #tprac{display:flex}
+  #tprac button{font:inherit;font-weight:900;font-size:12px;color:#fff;background:rgba(43,27,77,.6);border:2px solid rgba(255,255,255,.75);border-radius:10px;padding:5px 8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #tprac button:active{background:rgba(255,210,63,.9);color:var(--ink)}
+  body.portrait #tpause{top:auto;bottom:calc(200px + var(--sab))}
+  body.portrait #tprac{top:auto;bottom:calc(200px + var(--sab));left:12px;transform:none}
+  #rothint{position:fixed;left:50%;top:calc(10px + var(--sat));transform:translateX(-50%);background:rgba(43,27,77,.9);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:800;z-index:61;display:none;pointer-events:none;white-space:nowrap}
+  #rothint.show{display:block;animation:rotfade 4s forwards}
+  @keyframes rotfade{0%,80%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -147,7 +173,7 @@
       <p class="tag">Four heroes. Four animal pals. One super-colorful showdown!</p>
       <div class="row">
         <button class="btn" data-mode="quick">&#9889; Quick Fight</button>
-        <button class="btn blue" data-mode="2p">&#128101; Local 2-Player</button>
+        <button class="btn blue kb-only" data-mode="2p">&#128101; Local 2-Player</button>
         <button class="btn green" data-mode="practice">&#127919; Practice</button>
       </div>
       <div class="row">
@@ -155,7 +181,7 @@
         <button class="btn purple" data-mode="campaign">&#128214; Campaign</button>
         <button class="btn blue" data-mode="online">&#127760; Online with Friends</button>
       </div>
-      <p class="tag" style="font-size:15px;margin-top:14px">Press <span class="key" style="height:32px;min-width:36px;font-size:16px">ESC</span> during a fight to pause and see every move.</p>
+      <p class="tag kb-only" style="font-size:15px;margin-top:14px">Press <span class="key" style="height:32px;min-width:36px;font-size:16px">ESC</span> during a fight to pause and see every move.</p><p class="tag touch-only" style="font-size:15px;margin-top:14px;display:none">Tap <b>&#10074;&#10074;</b> during a fight to pause and see every move.</p>
     </div>
     <div id="ver">Power Clash Arena v1.0</div>
   </div>
@@ -246,18 +272,6 @@
   <div id="waiting" class="netpop"><div class="panel"><h3 id="waittxt" style="margin:0 0 10px"></h3><div class="row"><button class="btn small pink" id="waitcancel">Cancel</button></div></div></div>
   <div id="netbanner"></div>
 
-  <div id="touch">
-    <div id="tpad"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span></div>
-    <button class="tb big" data-a="quick" style="right:150px;bottom:26px">&#128074;<small>QUICK</small></button>
-    <button class="tb big" data-a="heavy" style="right:70px;bottom:78px">&#128165;<small>HEAVY</small></button>
-    <button class="tb big" data-a="grab" style="right:150px;bottom:130px">&#9995;<small>GRAB</small></button>
-    <button class="tb big" data-a="special" style="right:232px;bottom:78px">&#11088;<small>SPECIAL</small></button>
-    <button class="tb" data-a="block" style="right:22px;bottom:176px">&#128737;<small>BLOCK</small></button>
-    <button class="tb" data-a="assist" style="right:316px;bottom:22px">&#128062;<small>PAL</small></button>
-    <button class="tb" data-a="comeback" style="right:316px;bottom:140px">&#128293;<small>COMEBACK</small></button>
-    <button id="tpause">&#10074;&#10074;</button>
-  </div>
-  <div id="rotate">&#128241; Turn your phone sideways to play!</div>
 
   <div id="scene" class="screen">
     <div class="ttl" id="scenettl"></div>
@@ -272,6 +286,21 @@
 
   <pre id="selftest"></pre>
 </div>
+<div id="touch">
+  <div id="tleft"><div id="tpad"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span></div></div>
+  <div id="tright">
+    <button class="tb big" data-a="quick">&#128074;<small>QUICK</small></button>
+    <button class="tb big" data-a="heavy">&#128165;<small>HEAVY</small></button>
+    <button class="tb big" data-a="grab">&#9995;<small>GRAB</small></button>
+    <button class="tb big" data-a="special">&#11088;<small>SPECIAL</small></button>
+    <button class="tb" data-a="block">&#128737;<small>BLOCK</small></button>
+    <button class="tb" data-a="assist">&#128062;<small>PAL</small></button>
+    <button class="tb" data-a="comeback">&#128293;<small>COMEBACK</small></button>
+  </div>
+  <div id="tprac"><button data-pr="1">COMBO &#9654;</button><button data-pr="5">RESET</button><button data-pr="6">DUMMY BLOCK</button><button data-pr="7">LOW HP</button></div>
+  <button id="tpause">&#10074;&#10074;</button>
+</div>
+<div id="rothint">&#128241; Tip: turn your phone sideways for a bigger view</div>
 <script src="lib/three.min.js"></script>
 <script src="lib/CopyShader.js"></script>
 <script src="lib/LuminosityHighPassShader.js"></script>
@@ -322,7 +351,10 @@ function keyLabel(code){
   const m={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'SPACE',Escape:'ESC',Enter:'ENTER',ShiftLeft:'L SHIFT',ShiftRight:'R SHIFT',ControlLeft:'L CTRL',ControlRight:'R CTRL',AltLeft:'L ALT',AltRight:'R ALT',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`',Tab:'TAB',Backspace:'BKSP',CapsLock:'CAPS',IntlBackslash:'\\'};
   return m[code]||code.toUpperCase();
 }
-const kl=(p,action)=>keyLabel(binds[p][action]);
+const TOUCH_LABELS={left:'◀',right:'▶',jump:'▲',crouch:'▼',quick:'👊',heavy:'💥',grab:'✋',special:'⭐',block:'🛡️',assist:'🐾',comeback:'🔥'};
+const TOUCH_NAMES={left:'LEFT',right:'RIGHT',jump:'UP',crouch:'DOWN',quick:'QUICK',heavy:'HEAVY',grab:'GRAB',special:'SPECIAL',block:'BLOCK',assist:'PAL',comeback:'COMEBACK'};
+const touchP=p=>IS_TOUCH&&p===0;
+const kl=(p,action)=>touchP(p)?TOUCH_LABELS[action]:keyLabel(binds[p][action]);
 
 /* ---------------- move helpers ---------------- */
 // hy = top of hitbox relative to feet (negative = up), hh = hitbox height
@@ -1224,7 +1256,7 @@ function drawPartnerBadge(c,f,x,y,side){
   c.strokeStyle=ready?'#80ed99':'#2b1b4d'; c.lineWidth=4; c.beginPath(); c.arc(0,0,24,0,7); c.stroke();
   drawAnimal(c,d.animal,0,16,1,0,.5,false);
   const label=ready?kl(f.player,'assist'):(Math.ceil(cd)+'s');
-  txt(c,label,side*44,0,ready?16:15,ready?'#2b1b4d':'#fff','center',ready?'#fff':'#2b1b4d',ready?4:3);
+  txt(c,label,side*44,0,ready?(touchP(f.player)?22:16):15,ready?'#2b1b4d':'#fff','center',ready?'#fff':'#2b1b4d',ready?4:3);
   c.restore();
 }
 function drawHUD(c,fight,t){
@@ -1261,16 +1293,16 @@ function drawPractice(c,fight,t){
   const list=[...f.def.comboList.filter(x=>x.signature),{name:f.def.qsA.name,seq:f.def.qsA.seq,quick:true},{name:f.def.qsB.name,hold:true}];
   const sel=list[fight.practiceSel%list.length];
   c.fillStyle='rgba(43,27,77,.75)'; rr(c,510,H-118,430,104,12); c.fill();
-  txt(c,'PRACTICE COMBO  (1-4 to pick)',522,H-104,13,'#c9bbf0','left');
+  txt(c,IS_TOUCH?'PRACTICE COMBO  (tap COMBO ▶ to pick)':'PRACTICE COMBO  (1-4 to pick)',522,H-104,13,'#c9bbf0','left');
   txt(c,sel.name,522,H-82,20,'#ffd23f','left');
   let next=-1;
   if(sel.seq){ const isPre=f.seq.length>0 && f.seq.length<=sel.seq.length && f.seq.every((a,i)=>sel.seq[i]===a) && fight.time-f.seqTime<=COMBO_WINDOW; next=isPre?f.seq.length:0; if(next>=sel.seq.length) next=0;
     sel.seq.forEach((a,i)=>{ const x=540+i*72; keycap(c,x,H-40,kl(p,a),46,i===next?'#ffd23f':(isPre&&i<f.seq.length?'#80ed99':'#fff')); if(i<sel.seq.length-1) txt(c,'›',x+36,H-40,22,'#c9bbf0'); }); }
   else { keycap(c,540,H-40,kl(p,'crouch'),46,'#fff'); txt(c,'hold +',600,H-40,14,'#c9bbf0'); keycap(c,650,H-40,kl(p,'special'),46,'#ffd23f'); txt(c,'(crouch, then tap)',760,H-40,13,'#c9bbf0'); }
   if(f.lastFinisher && fight.time-f.lastFinisher.t<1.2){ txt(c,'✔ '+f.lastFinisher.name+'!',W/2,H-150,30,'#80ed99','center','#2b1b4d',6); }
-  txt(c,'PRACTICE   5: reset   6: dummy block '+(fight.dummyBlock?'ON':'off')+'   7: low health (try your comeback)',W/2,140,13,'#fff','center','#2b1b4d',3);
+  txt(c,IS_TOUCH?'PRACTICE   dummy block '+(fight.dummyBlock?'ON':'off')+'   (top buttons: reset, dummy block, low health for your comeback)':'PRACTICE   5: reset   6: dummy block '+(fight.dummyBlock?'ON':'off')+'   7: low health (try your comeback)',W/2,140,13,'#fff','center','#2b1b4d',3);
 }
-function keycap(c,x,y,label,size,bg){ c.save(); c.fillStyle='#2b1b4d'; rr(c,x-size/2,y-size/2+4,size,size,8); c.fill(); c.fillStyle=bg; rr(c,x-size/2,y-size/2,size,size-4,8); c.fill(); c.strokeStyle='#2b1b4d'; c.lineWidth=2; c.stroke(); txt(c,label,x,y-2,label.length>2?12:20,'#2b1b4d'); c.restore(); }
+function keycap(c,x,y,label,size,bg){ c.save(); c.fillStyle='#2b1b4d'; rr(c,x-size/2,y-size/2+4,size,size,8); c.fill(); c.fillStyle=bg; rr(c,x-size/2,y-size/2,size,size-4,8); c.fill(); c.strokeStyle='#2b1b4d'; c.lineWidth=2; c.stroke(); txt(c,label,x,y-2,/[^\x00-\x7f]/.test(label)?Math.round(size*.46):label.length>2?12:20,'#2b1b4d'); c.restore(); }
 
 /* ---------- comeback cutscenes ---------- */
 function drawCutscene(c,fight,t){
@@ -1748,8 +1780,10 @@ function drawAnimal(c,kind,x,y,face,t,s=1,active=true){
    SCREENS / GAME FLOW
    ===================================================================== */
 const G={screen:'title',fight:null,mode:null,sel:{p1:null,p2:null,c1:0,c2:3,lock1:false,lock2:false},tower:null,camp:null,remapWait:null,pauseTab:0,lastT:0,clock:0};
-function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show')); if(id) $(id).classList.add('show'); G.screen=id||'fight'; const tc=$('touch'); if(tc) tc.classList.toggle('on',IS_TOUCH&&!id); }
-function fitStage(){ const s=Math.min(window.innerWidth/W,window.innerHeight/H); const st=$('stage'); st.style.transform='translate('+(-W*s/2)+'px,'+(-H*s/2)+'px) scale('+s+')'; }
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show')); if(id) $(id).classList.add('show'); G.screen=id||'fight'; const tc=$('touch'); if(tc){ tc.classList.toggle('on',IS_TOUCH&&!id); tc.classList.toggle('prac',!!(G.fight&&G.fight.practice)); } }
+function fitStage(){ const vw=window.innerWidth, vh=window.innerHeight; const portrait=IS_TOUCH&&vh>vw*1.05; const st=$('stage'); const root=document.documentElement; document.body.classList.toggle('portrait',portrait);
+  if(portrait){ const sat=parseFloat(getComputedStyle(root).getPropertyValue('--sat'))||0; const s=vw/W; st.style.transform='translate('+(-W*s/2)+'px,'+(-vh/2+sat+4)+'px) scale('+s+')'; root.style.setProperty('--ts',String(Math.max(.6,Math.min(1,(vw-16)/520)))); }
+  else { const s=Math.min(vw/W,vh/H); st.style.transform='translate('+(-W*s/2)+'px,'+(-H*s/2)+'px) scale('+s+')'; root.style.setProperty('--ts',String(Math.max(.7,Math.min(1,vh/420)))); } }
 window.addEventListener('resize',fitStage); fitStage();
 
 /* ---------- title ---------- */
@@ -1776,7 +1810,7 @@ function updateSelect(){
   const mode=G.mode; document.querySelectorAll('#cards .card').forEach(d=>{ const i=+d.dataset.i; d.classList.toggle('p1',i===G.sel.c1); d.classList.toggle('p2',(mode==='2p'||mode==='online')&&i===G.sel.c2); d.classList.toggle('lock1',G.sel.lock1&&i===G.sel.c1); d.classList.toggle('lock2',(mode==='2p'||mode==='online')&&G.sel.lock2&&i===G.sel.c2);
     const lk=d.querySelector('.lock'); lk.textContent=(G.sel.lock1&&i===G.sel.c1?'P1 ✔ ':'')+((mode==='2p'||mode==='online')&&G.sel.lock2&&i===G.sel.c2?'P2 ✔':''); });
   const h=mode==='online'?netSelHint():mode==='2p'?'P1: '+kl(0,'left')+'/'+kl(0,'right')+' to choose, '+kl(0,'quick')+' to lock in.   P2: '+kl(1,'left')+'/'+kl(1,'right')+' to choose, '+kl(1,'quick')+' to lock in.   (Or click a card)':
-    'Use '+kl(0,'left')+'/'+kl(0,'right')+' to choose and '+kl(0,'quick')+' to lock in, or click a card. '+(mode==='practice'?'Practice starts with a training dummy.':mode==='towers'?'Climb 5 floors of tougher and tougher rivals!':'Your CPU rival is picked at random.');
+    (IS_TOUCH?'Tap a hero card to pick your fighter. ':'Use '+kl(0,'left')+'/'+kl(0,'right')+' to choose and '+kl(0,'quick')+' to lock in, or click a card. ')+(mode==='practice'?'Practice starts with a training dummy.':mode==='towers'?'Climb 5 floors of tougher and tougher rivals!':'Your CPU rival is picked at random.');
   $('selhint').textContent=h;
 }
 function lockIn(p){
@@ -1830,11 +1864,12 @@ function onFightEnd(w){
 }
 
 /* ---------- pause menu / move list ---------- */
+function practiceKey(nv){ const f=G.fight; if(!f||!f.practice) return; if(nv>=1&&nv<=4) f.practiceSel=nv-1; else if(nv===5){ f.fighters[0].resetRound(300); f.fighters[1].resetRound(660); f.projs=[]; f.partners=[]; } else if(nv===6) f.dummyBlock=!f.dummyBlock; else if(nv===7){ f.fighters[0].hp=20; f.fighters[0].comebackUsed=false; } }
 function openPause(){ const f=G.fight; if(!f||f.over) return; f.paused=true; G.remapWait=null; G.pauseTab=0; renderPause(); show('pause'); if(f.net) netSend({t:'pause'}); }
 function closePause(){ const f=G.fight; if(!f) return; f.paused=false; G.remapWait=null; f.keys=[{},{}]; f.presses=[[],[]]; show(null); if(f.net) netSend({t:'resume'}); }
 $('presume').addEventListener('click',()=>{ Snd.play('menu'); closePause(); });
 $('pquit').addEventListener('click',()=>{ Snd.play('menu'); if(G.fight&&G.fight.net){ netLeave(); return; } G.fight=null; show('title'); });
-function keyHtml(p,action,cls=''){ return '<span class="key big '+cls+'" data-p="'+p+'" data-a="'+action+'">'+keyLabel(binds[p][action])+'</span>'; }
+function keyHtml(p,action,cls=''){ if(touchP(p)) return '<span class="key big tk" title="'+TOUCH_NAMES[action]+'">'+TOUCH_LABELS[action]+'<small>'+TOUCH_NAMES[action]+'</small></span>'; return '<span class="key big '+cls+'" data-p="'+p+'" data-a="'+action+'">'+keyLabel(binds[p][action])+'</span>'; }
 function seqHtml(p,seq){ return seq.map((a,i)=>keyHtml(p,a)+(i<seq.length-1?'<span class="arrow">▶</span>':'')).join(''); }
 function renderPause(){
   const f=G.fight; const tabs=$('ptabs'); const list=$('plist'); const twoP=f.mode==='2p';
@@ -1863,8 +1898,8 @@ function renderPause(){
   h+=row(d.assist.name,d.assist.desc+' Recharges in 8 seconds.',keyHtml(p,'assist'));
   h+='<h3>Comeback Move</h3>';
   h+=row(d.comeback.name,d.comeback.desc+' Ready at 25% health, once per round. The opening hit must land.',keyHtml(p,'comeback'));
-  h+='<h3>Change Player '+(p+1)+' Controls (click a key, then press a new one)</h3>';
-  for(const a of ACTIONS) h+=row(ACTION_NAMES[a],'',keyHtml(p,a,'remap'));
+  if(!touchP(p)){ h+='<h3>Change Player '+(p+1)+' Controls (click a key, then press a new one)</h3>';
+  for(const a of ACTIONS) h+=row(ACTION_NAMES[a],'',keyHtml(p,a,'remap')); }
   list.innerHTML=h;
   list.querySelectorAll('.key.remap').forEach(k=>k.addEventListener('click',()=>{ Snd.play('menu'); list.querySelectorAll('.key.listen').forEach(x=>x.classList.remove('listen')); k.classList.add('listen'); G.remapWait={p:+k.dataset.p,a:k.dataset.a}; $('pwarn').textContent='Press a new key for '+ACTION_NAMES[k.dataset.a]+'…'; }));
   $('pwarn').textContent=G.remapWait?'Press a new key…':'';
@@ -1945,7 +1980,7 @@ window.addEventListener('keydown',e=>{
   if(G.screen==='fight' && G.fight){
     const f=G.fight;
     if(code==='Escape'){ if(!f.over) openPause(); return; }
-    if(f.practice){ if(code==='Digit1'||code==='Digit2'||code==='Digit3'||code==='Digit4'){ f.practiceSel=+code.slice(5)-1; return; } if(code==='Digit5'){ f.fighters[0].resetRound(300); f.fighters[1].resetRound(660); f.projs=[]; f.partners=[]; return; } if(code==='Digit6'){ f.dummyBlock=!f.dummyBlock; return; } if(code==='Digit7'){ f.fighters[0].hp=20; f.fighters[0].comebackUsed=false; return; } }
+    if(f.practice && /^Digit[1-7]$/.test(code)){ practiceKey(+code.slice(5)); return; }
     f.keyDown(code); return;
   }
   if(G.screen==='sel'){
@@ -2114,7 +2149,7 @@ function netInit(){
 netInit();
 
 /* ---------- touch controls (phones and tablets) ---------- */
-function fsReq(){ try{ const el=document.documentElement; if(el.requestFullscreen&&!document.fullscreenElement){ const p=el.requestFullscreen({navigationUI:'hide'}); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} try{ if(screen.orientation&&screen.orientation.lock){ const p=screen.orientation.lock('landscape'); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} }
+function fsReq(){ if(document.body.classList.contains('portrait')){ const h=$('rothint'); if(h&&!fsReq.hinted){ fsReq.hinted=true; h.classList.remove('show'); void h.offsetWidth; h.classList.add('show'); } } try{ const el=document.documentElement; if(el.requestFullscreen&&!document.fullscreenElement){ const p=el.requestFullscreen({navigationUI:'hide'}); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} try{ if(screen.orientation&&screen.orientation.lock){ const p=screen.orientation.lock('landscape'); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} }
 function touchInit(){
   const ov=$('touch'); if(!ov) return; const key=a=>binds[0][a]; const down=a=>{ if(G.fight&&G.screen==='fight') G.fight.keyDown(key(a)); }; const up=a=>{ if(G.fight) G.fight.keyUp(key(a)); };
   ov.querySelectorAll('.tb[data-a]').forEach(b=>{ const a=b.dataset.a; let active=false; const on=e=>{ e.preventDefault(); Snd.init(); if(active) return; active=true; b.classList.add('held'); try{ b.setPointerCapture(e.pointerId); }catch(x){} down(a); }; const off=()=>{ if(!active) return; active=false; b.classList.remove('held'); up(a); };
@@ -2126,6 +2161,8 @@ function touchInit(){
   pad.addEventListener('pointermove',e=>{ if(e.pointerId===pid) zone(e); });
   const rel=e=>{ if(e.pointerId!==pid) return; pid=null; apply(false,false,false,false); }; pad.addEventListener('pointerup',rel); pad.addEventListener('pointercancel',rel); pad.addEventListener('lostpointercapture',rel); pad.addEventListener('contextmenu',e=>e.preventDefault());
   $('tpause').addEventListener('pointerdown',e=>{ e.preventDefault(); if(G.screen==='fight') openPause(); });
+  ov.querySelectorAll('#tprac button').forEach(b=>b.addEventListener('pointerdown',e=>{ e.preventDefault(); const f=G.fight; if(!f||!f.practice) return; const nv=+b.dataset.pr; if(nv===1){ const cnt=f.fighters[0].def.comboList.filter(x=>x.signature).length+2; f.practiceSel=(f.practiceSel+1)%cnt; } else practiceKey(nv); }));
+  if(IS_TOUCH){ document.body.classList.add('touch'); document.querySelectorAll('.touch-only').forEach(el=>el.style.display=''); window.addEventListener('keydown',function kb(e){ if((e.key&&e.key.length===1)||e.code==='Escape'){ document.body.classList.remove('touch'); window.removeEventListener('keydown',kb); } }); }
   window.addEventListener('blur',()=>{ held={left:false,right:false,crouch:false}; upZone=false; pad.className=''; });
   if(window.visualViewport) window.visualViewport.addEventListener('resize',fitStage);
   document.addEventListener('pointerdown',()=>Snd.init(),{passive:true});

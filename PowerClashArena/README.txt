@@ -91,12 +91,16 @@ ONLINE WITH FRIENDS
   If the two games ever fall out of sync the match ends and you can invite again.
 
 PHONES AND TABLETS
-  Open the game in a phone browser and turn the phone sideways. Touch controls appear
-  during fights: a direction pad on the left (up = jump, down = crouch) and buttons on
-  the right for Quick, Heavy, Grab, Special, Block (hold), Pal (partner) and Comeback.
-  Double-tap Special for the R R moves; hold down on the pad and tap Special for the
-  "hold S + R" moves. The pause button is at the top right. Phones use a lighter
-  graphics setting so the 3D runs smoothly.
+  Open the game in a phone browser. It works sideways (biggest picture) or upright
+  (the arena sits at the top and the controls fill the space below). Touch controls
+  appear during fights: a direction pad on the left (up = jump, down = crouch) and
+  buttons on the right for Quick, Heavy, Grab, Special, Block (hold), Pal (partner)
+  and Comeback. Double-tap Special for the R R moves; hold down on the pad and tap
+  Special for the "hold S + R" moves. The pause button (||) opens the move list, which
+  shows the touch buttons instead of keyboard keys. In Practice, the COMBO / RESET /
+  DUMMY BLOCK / LOW HP buttons replace the 1-7 keys. Local 2-Player needs a keyboard,
+  so it is hidden on phones (it comes back as soon as a key is pressed). Phones use a
+  lighter graphics setting so the 3D runs smoothly.
 
 TESTING
   Open index.html?selftest=1 to run the built-in checks for every combo,
